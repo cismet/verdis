@@ -5192,6 +5192,7 @@ public final class Main extends javax.swing.JFrame implements AppModeListener, C
             final CidsAuthentification cidsAuth = login(appPreferences);
             if (cidsAuth != null) {
                 CidsAppBackend.init(cidsAuth.getProxy(), appPreferences);
+                WebAccessManager.setJwsToken(SessionManager.getSession().getUser().getJwsToken());
 
                 final Main main = getInstance();
                 main.setLoggedIn(true);
